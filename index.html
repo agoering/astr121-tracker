@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASTR 121 progress tracker</title>
+<meta name="claude:search" content="A progress tracker for an introductory astronomy course graded with 12 learning targets. Students tick off the targets they have earned to see their letter grade on a color-coded grade ladder, and log their engagement credit total each week against two weekly goals. Short drop-down sections explain the grading, retake, revision and flexibility policies. Works like a standards-based grading checklist or a progress-tracker spreadsheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#0a0f22);--card:light-dark(#fff,#121a35);--ink:light-dark(#141a2e,#e9ecf6);--mute:light-dark(#5b6380,#9aa3c2);--line:light-dark(#dfe3ef,#26305a);--sky:#0d1838;--gold:#ffc94a;--blue:light-dark(#2b63c6,#8ec5ff);--hi:light-dark(#fff6d8,#2e2810);
+--gA:light-dark(#e3f4e6,#173a24);--gB:light-dark(#e2ecfb,#172d52);--gC:light-dark(#fdf2d6,#3d3315);--gD:light-dark(#fde3d5,#43261a);--gF:light-dark(#f4dcdc,#3f1d22);--ok:light-dark(#1f7a3a,#7fdc9a);--warn:light-dark(#a24a00,#ffb070)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1;margin:0}
+h2{font-size:22px;margin-bottom:12px}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+.small{font-size:14px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{font:500 13px Sora,sans-serif;color:var(--mute);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);background:light-dark(#eef1f8,#18214a)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+input[type=checkbox]{width:22px;height:22px;accent-color:#d99a00;cursor:pointer}
+input[type=text]{font:inherit;font-size:16px;width:100%;max-width:110px;min-height:40px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:700px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.sky{background:radial-gradient(ellipse at 80% 0%,#23366e 0%,var(--sky) 60%);color:#eef2ff}
+.top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.sky h1{font-size:clamp(26px,4vw,40px)}
+.sky .note{color:#b9c4ea;font-size:14px;margin:0 0 6px}
+.now{display:flex;gap:28px;align-items:end}
+.now div{display:flex;flex-direction:column}
+.now span{font:500 13px Sora,sans-serif;color:#b9c4ea}
+.now b{font:700 clamp(44px,7vw,68px)/1 Sora,sans-serif;color:var(--gold)}
+.now b.n{color:#eef2ff;font-weight:500}
+.wk{margin-top:12px;display:flex;gap:10px;align-items:center}.wk label{font-size:14px;color:#b9c4ea}
+.wk select{font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid #3a4c88;background:#16234d;color:#fff}
+.now small{font-size:13px;color:#b9c4ea;margin-top:4px}
+:root{--pjc:light-dark(#2f6fd6,#7cc4ff)}
+.now .wc,.now .pj{border:3px solid var(--gold);border-radius:14px;padding:10px 16px;background:rgba(255,201,74,.08)}
+.now .pj{border-color:#7cc4ff;background:rgba(124,196,255,.10)}
+.now .pj b{color:#bfe3ff}
+.tag{font:500 12px 'Source Sans 3',sans-serif;color:var(--mute);margin-left:6px}
+</style>
+<header class="band sky"><div class="wrap top">
+  <div><p class="note">ASTR 121 · Winter 2027</p><h1>Progress tracker</h1><div class="wk"><label for="week">Show me</label><select id="week"></select></div><p class="note" style="margin-top:10px">Tick each target when Canvas shows you've earned it. Your ticks and totals stay in this browser only.</p><p class="note" style="margin-top:4px;max-width:52ch">Your total = quiz and project targets earned + engagement levels you're on pace for. Best projection = 12 × (your total ÷ targets possible now). A <span style="color:#d7b8ff;font-style:italic">purple dashed row</span> means you ticked a target before its results are out, so it doesn't count yet.</p></div>
+  <div class="now"><div><span>Your total</span><b class="n" id="cnt">0</b><small>targets</small></div><div class="wc"><span>Worst case</span><b id="grade">F</b><small>&nbsp;</small></div><div class="pj"><span>Best projection</span><b id="proj">—</b><small id="projN">&nbsp;</small></div></div>
+</div></header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:20px;align-items:start}
+.grp td{background:light-dark(#f3f5fa,#161f42);font:600 14px Sora,sans-serif;padding:8px 12px}
+.how{color:var(--mute);font-size:15px}
+.tname{font-weight:600}
+#targets td:nth-child(4),#targets td:nth-child(5){white-space:nowrap}
+tr.got td{background:var(--hi)}
+:root{--asm:light-dark(#7a3fb0,#c9a2ff)}
+tr.asm td{background:color-mix(in srgb,var(--asm) 9%,var(--card));border-top:2px dashed var(--asm);border-bottom:2px dashed var(--asm)}
+tr.asm td:first-child{border-left:2px dashed var(--asm)}tr.asm td:last-child{border-right:2px dashed var(--asm)}
+tr.asm input{accent-color:#8a4fd1}.pace{font-size:14px;font-weight:400;margin-top:4px;color:var(--mute)}.pace.on{color:var(--ok)}
+.asmnote{display:none;color:var(--asm);font-style:italic;font-size:14px;font-weight:400;margin-top:4px}tr.asm .asmnote{display:block}
+.ladder td{padding:6px 12px;font-weight:600}
+.ladder tr.A td{background:var(--gA)}.ladder tr.B td{background:var(--gB)}.ladder tr.C td{background:var(--gC)}.ladder tr.D td{background:var(--gD)}.ladder tr.F td{background:var(--gF)}
+.ladder tr.me td{box-shadow:inset 0 3px var(--gold),inset 0 -3px var(--gold)}
+.ladder tr.me td:first-child{box-shadow:inset 3px 3px var(--gold),inset 0 -3px var(--gold)}.ladder tr.me td:last-child{box-shadow:inset -3px 3px var(--gold),inset 0 -3px var(--gold)}
+.ladder tr.pj td{box-shadow:inset 0 3px var(--pjc),inset 0 -3px var(--pjc)}
+.ladder tr.pj td:first-child{box-shadow:inset 3px 3px var(--pjc),inset 0 -3px var(--pjc)}.ladder tr.pj td:last-child{box-shadow:inset -3px 3px var(--pjc),inset 0 -3px var(--pjc)}
+.tag.wc{color:light-dark(#8a6400,#ffc94a);font-weight:600}.tag.pj{color:var(--pjc);font-weight:600}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.ladderbox{max-width:320px}}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Learning targets checklist</h2>
+  <div class="grid">
+    <table class="stack" id="targets"></table>
+    <div class="ladderbox"><table class="ladder" id="ladder"></table><p class="small">Each target is one step up the ladder. Quizzes and the final are 7 of the 12.</p></div>
+  </div>
+</div></section>
+
+<style>
+tr.cur td{background:var(--hi)}
+tr.cur td:first-child{box-shadow:inset 4px 0 var(--gold)}
+.lv{font-size:14px;font-weight:600}
+.lv.l2{color:var(--ok)}.lv.l1{color:var(--blue)}.lv.l0{color:var(--warn)}
+.menu{max-width:460px;margin:0 0 14px}
+.eng{max-width:760px;background:var(--card);border:2px solid var(--gold);border-radius:12px;padding:16px 18px;margin-bottom:12px;scroll-margin-top:16px}
+.eng label{display:block;font:600 17px Sora,sans-serif;margin-bottom:8px}
+.eng .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.eng input[type=text]{font-size:22px;font-weight:600;max-width:140px;min-height:50px}
+.eng .lv{font-size:17px}.eng p{margin:10px 0 0}
+#allweeks{max-width:760px}#allweeks>div{padding:0 14px 14px}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Weekly check-in</h2>
+  <div class="eng" id="eng">
+    <label for="engTot" id="engLab"></label>
+    <div class="row"><input type="text" inputmode="decimal" id="engTot" autocomplete="off" aria-describedby="engGoal"><span class="lv" id="engLv" role="status"></span></div>
+    <p id="engGoal"></p>
+    <p class="small">Goals assume you check in on Monday, before doing that week's homework.</p>
+  </div>
+  <details id="allweeks"><summary>See goals for every week</summary><div><table class="stack" id="weeks"></table></div></details>
+</div></section>
+
+<style>
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+summary{cursor:pointer;padding:14px 16px;font:600 17px Sora,sans-serif;min-height:44px;list-style-position:inside}
+details>div{padding:0 18px 14px}
+details p,details ul{margin:0 0 10px;max-width:72ch}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Key policies</h2>
+  <details><summary>How my grade works</summary><div>
+    <p>Your grade comes from <strong>12 learning targets</strong>: Quizzes 1–5, Final Exam Levels 1 and 2, Projects 1–3, and Engagement Levels 1 and 2. Every target counts the same, and each one you earn moves you one step up the grade ladder (0 targets = F, 12 = A+).</p>
+    <p>Quizzes and the final make up 7 of the 12 targets, so grades above C need at least some of them.</p>
+  </div></details>
+  <details><summary>Quizzes, retakes and the final exam</summary><div>
+    <ul>
+      <li>Earn a quiz target with <strong>80% or more</strong> on the quiz, its retake, or the matching questions on the final exam.</li>
+      <li>Quizzes are in person and on paper, on Wednesdays (Quizzes 1 and 5 are on Fridays). Bring one 8.5 × 11 inch reference sheet (front and back, on paper).</li>
+      <li>Retakes happen on the next quiz day: Quiz 1 with Quiz 2, Quiz 2 with Quiz 3, Quiz 3 with Quiz 4, Quiz 4 with Quiz 5. The final exam is another chance at Quizzes 1–5.</li>
+      <li>Missed a quiz? Take its retake on the next quiz day (for Quiz 5, that's the final exam). If you miss two quiz days in a row, or three during the term, contact Dr. G for an alternate plan.</li>
+      <li><strong>Final Exam Levels 1 and 2</strong> happen only during the final exam, so there is one attempt. Level 1 is 60% on the final; Level 2 is 80%.</li>
+      <li>Final exam: Wednesday, March 17, 2:45–4:45 pm, Willamette 100. Same format as a quiz, but longer.</li>
+    </ul>
+  </div></details>
+  <details><summary>Projects and revisions</summary><div>
+    <ul>
+      <li>Earn a project target by meeting all of the rubric specifications.</li>
+      <li>If you don't meet them the first time, revise and resubmit. You have one week after feedback is posted.</li>
+      <li>Instead of point deductions, you get detailed feedback to help you grow.</li>
+      <li>Each project has a draft and peer review on Perusall before it's graded (late peer reviews aren't accepted). Projects 1 and 2 are individual; for Project 3, you may work in a group of 2–3.</li>
+    </ul>
+  </div></details>
+  <details><summary>Engagement credits</summary><div>
+    <table class="menu" id="menu"></table>
+    <ul>
+      <li>Everything except quizzes and projects counts toward your engagement total. Your choice how you earn it.</li>
+      <li><strong>Engagement Level 1:</strong> 430 credits by the end of term. <strong>Level 2:</strong> 730 credits.</li>
+      <li>Engagement levels are earned at the end of term. The weekly goals help you see if you're on pace.</li>
+      <li><strong>iClicker:</strong> you earn credit for answering, not for correctness.</li>
+      <li><strong>Homework and Weekly Reflections:</strong> due Mondays at midnight, with a grace period until Tuesday at noon. Missed a homework? Complete its Homework Retake (in the Retakes module) for full credit, ideally within a week.</li>
+    </ul>
+  </div></details>
+  <details><summary>Need more time? Flexibility</summary><div>
+    <p>Use the Request Flexibility form on the Canvas home page. Extensions cost engagement credits:</p>
+    <ul>
+      <li><strong>20 credits:</strong> a short extension, just past due (one business day).</li>
+      <li><strong>50 credits:</strong> a longer extension (up to four business days), or an extra project revision.</li>
+    </ul>
+    <p>After four business days, submit your project during the revision window instead.</p>
+  </div></details>
+  <details><summary>Missed class?</summary><div>
+    <p>Absences happen, and our policies are reason-neutral: there are no excused or unexcused absences. Submit a <strong>Class Summary</strong> within one week to earn the engagement credit for that day: a 1–2 page written or visual summary informed by the day's reading, slides, and activity.</p>
+  </div></details>
+  <details><summary>Emergencies</summary><div>
+    <p>If you need more flexibility in an emergency, ask Dr. G about earning additional engagement credits (no busywork). If you miss a major part of the course after Week 7 due to an emergency, you may request an incomplete grade. Travel plans that conflict with the final exam don't qualify.</p>
+  </div></details>
+  <p class="small" style="margin-top:20px">Canvas is the official record of your grade. This page is a planning aid: nothing you type leaves your browser.</p>
+</div></section>
+
+<script>
+{
+/* ===== Course settings ===== */
+const TERM_START=[2027,0,4];   // Monday of Week 1 (year, month-1, day)
+const LADDER=['F','D-','D','D+','C-','C','C+','B-','B','B+','A-','A','A+'];
+const GROUPS=[
+  {name:'Quizzes',how:'80% or more on the quiz, a retake, or the matching questions on the final exam.',rows:[
+    ['q1','Quiz 1','Cycles in the Sky','3','4'],
+    ['q2','Quiz 2','Solar System & Planet Earth','5','5'],
+    ['q3','Quiz 3','Terrestrial Worlds','7','7'],
+    ['q4','Quiz 4','Giant Planets and Outer Solar System','9','9'],
+    ['q5','Quiz 5','Solar System Origins, Exoplanets, and Life','10','Finals']]},
+  {name:'Final exam',how:'Level 1: 60% on the final exam. Level 2: 80%.',rows:[
+    ['f1','Final Exam Level 1','Cumulative final exam','Finals','End of term'],
+    ['f2','Final Exam Level 2','Cumulative final exam','Finals','End of term']]},
+  {name:'Projects',how:"Meet all rubric specifications. If at first you don't succeed, revise and resubmit!",rows:[
+    ['p1','Project 1','Astronomy Postcard: explore your curiosity by creating a postcard about a solar system topic of your choice.','4','5'],
+    ['p2','Project 2','Astronomical Claims: analyze and critique claims about the solar system in news, social media, and pop culture.','6','7'],
+    ['p3','Project 3','AstroBite / Scientist Spotlight: teach us about modern solar system research and the people who make it happen.','10','Finals']]},
+  {name:'Engagement',how:'Your choice! Everything except quizzes and projects counts toward your engagement total.',rows:[
+    ['e1','Engagement Level 1','Complete most iClicker, Activities, and Homework. (430 credits)','—','End of term'],
+    ['e2','Engagement Level 2','Everything from Level 1, plus about 2 more things per week, such as a Weekly Reflection, Study Game, or Perusall. (730 credits)','—','End of term']]}
+];
+const WEEKS=[   // week, due, feedback, Level 1 goal, Level 2 goal (by Monday morning)
+  ['1','','',0,0],['2','','',30,50],['3','Quiz 1','',80,130],['4','Project 1','Quiz 1',120,200],
+  ['5','Quiz 2 (+ Quiz 1 retake)','Project 1, Quiz 2',170,280],['6','Project 2, Project 1 revisions','',210,350],
+  ['7','Quiz 3 (+ Quiz 2 retake)','Project 2, Project 1 revisions, Quiz 3',260,430],['8','Project 2 revisions','',300,500],
+  ['9','Quiz 4 (+ Quiz 3 retake)','Project 2 revisions, Quiz 4',350,580],['10','Project 3, Quiz 5 (+ Quiz 4 retake)','',390,650],
+  ['End of term','Final exam, Project 3 revisions','Project 3, Quiz 5, Final exam',430,730]
+];
+// Week (row index: 0 = Week 1 … 10 = finals week, 11 = end of term) when each target is graded and joins "targets possible" (syllabus Table 3)
+const GRADED={q1:3,q2:4,q3:6,q4:8,q5:11,f1:11,f2:11,p1:4,p2:6,p3:11,e1:11,e2:11};
+const FEEDBACK={...GRADED,p3:10,q5:10};   // Project 3 and Quiz 5 results come in finals week
+const POSSIBLE=[2,2,2,3,5,5,7,7,8,8,12];   // syllabus Table 3
+const MENU=[['iClicker',10,250],['Activities',10,250],['Homework',20,180],['Perusall',10,290],['Weekly Reflections',10,100],['Study Games',10,30]];
+/* =========================== */
+
+const KEY='astr121-tracker-w27';
+let S={t:{},w:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(S,s)}catch(_){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const now=new Date(),start=new Date(...TERM_START);
+const d=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/864e5);
+const TODAY=d<0?-1:Math.min(11,Math.floor(d/7));   // row index of the current week (10 = finals week, 11 = end of term)
+let CUR=TODAY<0?0:TODAY;
+const WNAME=i=>i<10?'Week '+(i+1):i===10?'Finals week':'End of term';
+const NOTE=id=>{const g=FEEDBACK[id];return g>=10?(g===10?'results by Friday of finals week':'results at the end of term'):`results by Friday of Week ${g+1}`};
+const ROW=()=>Math.min(CUR,10);   // goal row for the selected week
+const num=v=>parseFloat(String(v??'').replace(/,/g,''));
+function pace(){   // engagement level (0, 1 or 2) from the latest total entered up to the selected week
+  for(let k=ROW();k>=0;k--){const v=num(S.w[k]);if(!isNaN(v))return v>=WEEKS[k][4]?2:v>=WEEKS[k][3]?1:0}
+  return null;
+}
+const NEED={e1:1,e2:2};
+const onPace=id=>{const L=pace();return L!=null&&L>=NEED[id]};
+const isEng=id=>id in NEED;
+// ticked before results are out (engagement: ticked by hand without being on pace, before the end of term)
+const isAsm=id=>isEng(id)?!!S.t[id]&&!onPace(id)&&CUR<11:!!S.t[id]&&CUR<FEEDBACK[id];
+// counts in "your total" (syllabus: quiz + project targets earned + engagement levels on pace)
+const counted=id=>isEng(id)?onPace(id)||(!!S.t[id]&&CUR===11):!!S.t[id]&&!isAsm(id);
+
+document.getElementById('targets').innerHTML='<thead><tr><th>Earned?</th><th>Target</th><th>Details</th><th>Due</th><th>Graded</th></tr></thead><tbody>'+
+  GROUPS.map(g=>`<tr class="grp"><td colspan="5">${esc(g.name)} <span class="how" style="font:400 14px 'Source Sans 3',sans-serif">· ${esc(g.how)}</span></td></tr>`+
+    g.rows.map(([id,n,det,due,gr])=>`<tr id="r-${id}"><td><input type="checkbox" id="${id}" aria-label="${esc(n)} earned"></td><td class="tname">${esc(n)}<div class="asmnote">Assuming you'll earn this: ${NOTE(id)}</div><div class="pace" id="pace-${id}"></div></td><td>${esc(det)}</td><td>${/^\d/.test(due)?'Week '+due:esc(due)}</td><td>${/^\d/.test(gr)?'Week '+gr:esc(gr)}</td></tr>`).join('')).join('')+'</tbody>';
+
+const drawWeeks=()=>{document.getElementById('weeks').innerHTML='<thead><tr><th>Week</th><th>Level 1 goal</th><th>Level 2 goal</th><th>Targets possible</th></tr></thead><tbody>'+
+  WEEKS.map((w,i)=>`<tr id="w${i}"${i===Math.min(CUR,10)?' class="cur"':''}><td><strong>${esc(w[0])}</strong>${i===TODAY?' <span class="small">(now)</span>':''}</td><td>${w[3]}</td><td>${w[4]}</td><td>${POSSIBLE[i]}</td></tr>`).join('')+'</tbody>';
+  document.getElementById('engLab').textContent=`Your engagement total in Canvas (${WNAME(CUR)})`;
+  document.getElementById('engTot').value=S.w[ROW()]??''};
+
+document.getElementById('menu').innerHTML='<thead><tr><th>Engagement menu</th><th>Credits each</th><th>Total available</th></tr></thead><tbody>'+
+  MENU.map(m=>`<tr><td>${esc(m[0])}</td><td>${m[1]}</td><td>${m[2]}</td></tr>`).join('')+
+  `<tr><td><strong>Total possible</strong></td><td></td><td><strong>${MENU.reduce((a,m)=>a+m[2],0)}</strong></td></tr></tbody>`;
+
+const ids=GROUPS.flatMap(g=>g.rows.map(r=>r[0]));
+ids.forEach(id=>document.getElementById(id).checked=!!S.t[id]);
+
+function render(){
+  const n=ids.filter(counted).length;   // your total
+  const pos=ids.filter(id=>isEng(id)||counted(id)||CUR>=GRADED[id]).length;   // targets possible now (syllabus Table 3)
+  const hasEng=pace()!=null||!!S.t.e1||!!S.t.e2;
+  const P=hasEng?Math.round(12*n/pos):null;   // 12 × (your total ÷ possible now)
+  const L=pace();
+  ids.forEach(id=>{
+    const r=document.getElementById('r-'+id);r.classList.toggle('got',counted(id));r.classList.toggle('asm',isAsm(id));
+    if(isEng(id)){
+      document.getElementById(id).checked=!!S.t[id]||onPace(id);
+      const el=document.getElementById('pace-'+id);
+      el.textContent=L==null?'Enter your total in the weekly check-in below.':onPace(id)?'On pace ✓ Counts in your total.':'Below this week\'s goal.';
+      el.className='pace'+(onPace(id)?' on':'');
+    }
+  });
+  document.getElementById('cnt').textContent=n;
+  document.getElementById('grade').textContent=LADDER[n];
+  document.getElementById('proj').textContent=P==null?'—':LADDER[P];
+  document.getElementById('projN').textContent=P==null?(TODAY<0&&CUR===0?'Term starts Monday, January 4':'Enter your engagement total below'):`${n} of ${pos} possible so far`;
+  document.getElementById('ladder').innerHTML='<thead><tr><th>Targets</th><th>Grade</th></tr></thead><tbody>'+
+    LADDER.map((g,k)=>k).reverse().map(k=>`<tr class="${LADDER[k][0]}${k===n?' me':''}${P!=null&&k===P&&P!==n?' pj':''}"><td>${k}</td><td>${LADDER[k]}${k===n?'<span class="tag wc">worst case</span>':''}${P!=null&&k===P?`<span class="tag pj">${P===n?'& ':''}projected</span>`:''}</td></tr>`).join('')+'</tbody>';
+  const k=ROW(),w=WEEKS[k],v=num(S.w[k]),el=document.getElementById('engLv');
+  document.getElementById('engGoal').innerHTML=`${k===10?'End-of-term goals':"This week's goals"}: <strong>${w[3]}</strong> for Level 1, <strong>${w[4]}</strong> for Level 2`;
+  if(isNaN(v)){
+    let q=k-1;while(q>=0&&isNaN(num(S.w[q])))q--;
+    el.className='lv';el.textContent=q>=0?`Last entered: ${num(S.w[q])} in Week ${q+1}. Update it for this week.`:'';
+  }else{
+    const l=v>=w[4]?2:v>=w[3]?1:0;
+    el.className='lv l'+l;
+    el.textContent=l===2?'On pace for Level 2 ✓':l===1?`On pace for Level 1 ✓ (${Math.ceil(w[4]-v)} more for Level 2)`:`${Math.ceil(w[3]-v)} short of the Level 1 goal`;
+  }
+}
+document.addEventListener('change',e=>{if(ids.includes(e.target.id)){S.t[e.target.id]=e.target.checked;save();render()}});
+document.addEventListener('input',e=>{if(e.target.id==='engTot'){S.w[ROW()]=e.target.value;save();render()}});
+const sel=document.getElementById('week');
+sel.innerHTML=Array.from({length:12},(_,i)=>`<option value="${i}">${WNAME(i)}${i===TODAY?' (now)':''}</option>`).join('');
+sel.value=CUR;
+sel.addEventListener('change',()=>{CUR=+sel.value;drawWeeks();render()});
+drawWeeks();
+render();
+}
+</script>
+</body>
+</html>
