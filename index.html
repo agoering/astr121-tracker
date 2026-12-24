@@ -50,7 +50,7 @@ input[type=text]{font:inherit;font-size:16px;width:100%;max-width:110px;min-heig
 .tag{font:500 12px 'Source Sans 3',sans-serif;color:var(--mute);margin-left:6px}
 </style>
 <header class="band sky"><div class="wrap top">
-  <div><p class="note">ASTR 121 · Winter 2027</p><h1>Progress tracker</h1><div class="wk"><label for="week">Show me</label><select id="week"></select></div><p class="note" style="margin-top:10px">Tick each target when Canvas shows you've earned it. Your ticks and totals stay in this browser only.</p><p class="note" style="margin-top:4px;max-width:52ch">Your total = quiz and project targets earned + engagement levels you're on pace for. Best projection = 12 × (your total ÷ targets possible now). A <span style="color:#d7b8ff;font-style:italic">purple dashed row</span> means you ticked a target before its results are out, so it doesn't count yet.</p></div>
+  <div><p class="note">ASTR 121 · Winter 2027</p><h1>Progress tracker</h1><div class="wk"><label for="week">Show me</label><select id="week"></select></div><p class="note" style="margin-top:10px">Tick each target when Canvas shows you've earned it. Your ticks and totals stay in this browser only.</p><p class="note" style="margin-top:4px;max-width:52ch">Your total = quiz and project targets earned + engagement targets you're on pace for. Best projection = 12 × (your total ÷ targets possible now). A <span style="color:#d7b8ff;font-style:italic">purple dashed row</span> means you ticked a target before its results are out, so it doesn't count yet.</p></div>
   <div class="now"><div><span>Your total</span><b class="n" id="cnt">0</b><small>targets</small></div><div class="wc"><span>Worst case</span><b id="grade">F</b><small>&nbsp;</small></div><div class="pj"><span>Best projection</span><b id="proj">—</b><small id="projN">&nbsp;</small></div></div>
 </div></header>
 
@@ -116,7 +116,7 @@ details p,details ul{margin:0 0 10px;max-width:72ch}
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Key policies</h2>
   <details><summary>How my grade works</summary><div>
-    <p>Your grade comes from <strong>12 learning targets</strong>: Quizzes 1–5, Final Exam Levels 1 and 2, Projects 1–3, and Engagement Levels 1 and 2. Every target counts the same, and each one you earn moves you one step up the grade ladder (0 targets = F, 12 = A+).</p>
+    <p>Your grade comes from <strong>12 learning targets</strong>: Quizzes 1–5, Final Exam Targets 1 and 2, Projects 1–3, and Engagement Targets 1 and 2. Every target counts the same, and each one you earn moves you one step up the grade ladder (0 targets = F, 12 = A+).</p>
     <p>Quizzes and the final make up 7 of the 12 targets, so grades above C need at least some of them.</p>
   </div></details>
   <details><summary>Quizzes, retakes and the final exam</summary><div>
@@ -125,7 +125,7 @@ details p,details ul{margin:0 0 10px;max-width:72ch}
       <li>Quizzes are in person and on paper, on Wednesdays (Quizzes 1 and 5 are on Fridays). Bring one 8.5 × 11 inch reference sheet (front and back, on paper).</li>
       <li>Retakes happen on the next quiz day: Quiz 1 with Quiz 2, Quiz 2 with Quiz 3, Quiz 3 with Quiz 4, Quiz 4 with Quiz 5. The final exam is another chance at Quizzes 1–5.</li>
       <li>Missed a quiz? Take its retake on the next quiz day (for Quiz 5, that's the final exam). If you miss two quiz days in a row, or three during the term, contact Dr. G for an alternate plan.</li>
-      <li><strong>Final Exam Levels 1 and 2</strong> happen only during the final exam, so there is one attempt. Level 1 is 60% on the final; Level 2 is 80%.</li>
+      <li><strong>Final Exam Targets 1 and 2</strong> happen only during the final exam, so there is one attempt. Target 1 is 60% on the final; Target 2 is 80%.</li>
       <li>Final exam: Wednesday, March 17, 2:45–4:45 pm, Willamette 100. Same format as a quiz, but longer.</li>
     </ul>
   </div></details>
@@ -141,8 +141,8 @@ details p,details ul{margin:0 0 10px;max-width:72ch}
     <table class="menu" id="menu"></table>
     <ul>
       <li>Everything except quizzes and projects counts toward your engagement total. Your choice how you earn it.</li>
-      <li><strong>Engagement Level 1:</strong> 430 credits by the end of term. <strong>Level 2:</strong> 730 credits.</li>
-      <li>Engagement levels are earned at the end of term. The weekly goals help you see if you're on pace.</li>
+      <li><strong>Engagement Target 1:</strong> 430 credits by the end of term. <strong>Target 2:</strong> 730 credits.</li>
+      <li>Engagement targets are finalized at the end of term. The weekly goals help you see if you're on pace.</li>
       <li><strong>iClicker:</strong> you earn credit for answering, not for correctness.</li>
       <li><strong>Homework and Weekly Reflections:</strong> due Mondays at midnight, with a grace period until Tuesday at noon. Missed a homework? Complete its Homework Retake (in the Retakes module) for full credit, ideally within a week.</li>
     </ul>
@@ -176,18 +176,18 @@ const GROUPS=[
     ['q3','Quiz 3','Terrestrial Worlds','7','7'],
     ['q4','Quiz 4','Giant Planets and Outer Solar System','9','9'],
     ['q5','Quiz 5','Planetary Systems','10','Finals']]},
-  {name:'Final exam',how:'Level 1: 60% on the final exam. Level 2: 80%.',rows:[
-    ['f1','Final Exam Level 1','Cumulative final exam','Finals','End of term'],
-    ['f2','Final Exam Level 2','Cumulative final exam','Finals','End of term']]},
+  {name:'Final exam',how:'Target 1: 60% on the final exam. Target 2: 80%.',rows:[
+    ['f1','Final Exam Target 1','Cumulative final exam','Finals','End of term'],
+    ['f2','Final Exam Target 2','Cumulative final exam','Finals','End of term']]},
   {name:'Projects',how:"Meet all rubric specifications. If at first you don't succeed, revise and resubmit!",rows:[
     ['p1','Project 1','Astronomy Postcard: explore your curiosity by creating a postcard about a solar system topic of your choice.','4','5'],
     ['p2','Project 2','Astronomical Claims: analyze and critique claims about the solar system in news, social media, and pop culture.','6','7'],
     ['p3','Project 3','AstroBite / Scientist Spotlight: teach us about modern solar system research and the people who make it happen.','10','Finals']]},
   {name:'Engagement',how:'Your choice! Everything except quizzes and projects counts toward your engagement total.',rows:[
-    ['e1','Engagement Level 1','Complete most iClicker, Activities, and Homework. (430 credits)','—','End of term'],
-    ['e2','Engagement Level 2','Everything from Level 1, plus about 2 more things per week, such as a Weekly Reflection, Study Game, or Perusall. (730 credits)','—','End of term']]}
+    ['e1','Engagement Target 1','Complete most iClicker, Activities, and Homework. (430 credits)','—','End of term'],
+    ['e2','Engagement Target 2','Everything from Target 1, plus about 2 more things per week, such as a Weekly Reflection, Study Game, or Perusall. (730 credits)','—','End of term']]}
 ];
-const WEEKS=[   // week, due, feedback, Level 1 goal, Level 2 goal (by Monday morning)
+const WEEKS=[   // week, due, feedback, Target 1 goal, Target 2 goal (by Monday morning)
   ['1','','',0,0],['2','','',30,50],['3','Quiz 1','',80,130],['4','Project 1','Quiz 1',120,200],
   ['5','Quiz 2 (+ Quiz 1 retake)','Project 1, Quiz 2',170,280],['6','Project 2, Project 1 revisions','',210,350],
   ['7','Quiz 3 (+ Quiz 2 retake)','Project 2, Project 1 revisions, Quiz 3',260,430],['8','Project 2 revisions','',300,500],
@@ -215,7 +215,7 @@ const WNAME=i=>i<10?'Week '+(i+1):i===10?'Finals week':'End of term';
 const NOTE=id=>{const g=FEEDBACK[id];return g>=10?(g===10?'results by Friday of finals week':'results at the end of term'):`results by Friday of Week ${g+1}`};
 const ROW=()=>Math.min(CUR,10);   // goal row for the selected week
 const num=v=>parseFloat(String(v??'').replace(/,/g,''));
-function pace(){   // engagement level (0, 1 or 2) from the latest total entered up to the selected week
+function pace(){   // engagement target (0, 1 or 2) from the latest total entered up to the selected week
   for(let k=ROW();k>=0;k--){const v=num(S.w[k]);if(!isNaN(v))return v>=WEEKS[k][4]?2:v>=WEEKS[k][3]?1:0}
   return null;
 }
@@ -224,14 +224,14 @@ const onPace=id=>{const L=pace();return L!=null&&L>=NEED[id]};
 const isEng=id=>id in NEED;
 // ticked before results are out (engagement: ticked by hand without being on pace, before the end of term)
 const isAsm=id=>isEng(id)?!!S.t[id]&&!onPace(id)&&CUR<11:!!S.t[id]&&CUR<FEEDBACK[id];
-// counts in "your total" (syllabus: quiz + project targets earned + engagement levels on pace)
+// counts in "your total" (syllabus: quiz + project targets earned + engagement targets on pace)
 const counted=id=>isEng(id)?onPace(id)||(!!S.t[id]&&CUR===11):!!S.t[id]&&!isAsm(id);
 
 document.getElementById('targets').innerHTML='<thead><tr><th>Earned?</th><th>Target</th><th>Details</th><th>Due</th><th>Graded</th></tr></thead><tbody>'+
   GROUPS.map(g=>`<tr class="grp"><td colspan="5">${esc(g.name)} <span class="how" style="font:400 14px 'Source Sans 3',sans-serif">· ${esc(g.how)}</span></td></tr>`+
     g.rows.map(([id,n,det,due,gr])=>`<tr id="r-${id}"><td><input type="checkbox" id="${id}" aria-label="${esc(n)} earned"></td><td class="tname">${esc(n)}<div class="asmnote">Assuming you'll earn this: ${NOTE(id)}</div><div class="pace" id="pace-${id}"></div></td><td>${esc(det)}</td><td>${/^\d/.test(due)?'Week '+due:esc(due)}</td><td>${/^\d/.test(gr)?'Week '+gr:esc(gr)}</td></tr>`).join('')).join('')+'</tbody>';
 
-const drawWeeks=()=>{document.getElementById('weeks').innerHTML='<thead><tr><th>Week</th><th>Level 1 goal</th><th>Level 2 goal</th><th>Targets possible</th></tr></thead><tbody>'+
+const drawWeeks=()=>{document.getElementById('weeks').innerHTML='<thead><tr><th>Week</th><th>Target 1 goal</th><th>Target 2 goal</th><th>Targets possible</th></tr></thead><tbody>'+
   WEEKS.map((w,i)=>`<tr id="w${i}"${i===Math.min(CUR,10)?' class="cur"':''}><td><strong>${esc(w[0])}</strong>${i===TODAY?' <span class="small">(now)</span>':''}</td><td>${w[3]}</td><td>${w[4]}</td><td>${POSSIBLE[i]}</td></tr>`).join('')+'</tbody>';
   document.getElementById('engLab').textContent=`Your engagement total in Canvas (${WNAME(CUR)})`;
   document.getElementById('engTot').value=S.w[ROW()]??''};
@@ -265,14 +265,14 @@ function render(){
   document.getElementById('ladder').innerHTML='<thead><tr><th>Targets</th><th>Grade</th></tr></thead><tbody>'+
     LADDER.map((g,k)=>k).reverse().map(k=>`<tr class="${LADDER[k][0]}${k===n?' me':''}${P!=null&&k===P&&P!==n?' pj':''}"><td>${k}</td><td>${LADDER[k]}${k===n?'<span class="tag wc">worst case</span>':''}${P!=null&&k===P?`<span class="tag pj">${P===n?'& ':''}projected</span>`:''}</td></tr>`).join('')+'</tbody>';
   const k=ROW(),w=WEEKS[k],v=num(S.w[k]),el=document.getElementById('engLv');
-  document.getElementById('engGoal').innerHTML=`${k===10?'End-of-term goals':"This week's goals"}: <strong>${w[3]}</strong> for Level 1, <strong>${w[4]}</strong> for Level 2`;
+  document.getElementById('engGoal').innerHTML=`${k===10?'End-of-term goals':"This week's goals"}: <strong>${w[3]}</strong> for Target 1, <strong>${w[4]}</strong> for Target 2`;
   if(isNaN(v)){
     let q=k-1;while(q>=0&&isNaN(num(S.w[q])))q--;
     el.className='lv';el.textContent=q>=0?`Last entered: ${num(S.w[q])} in Week ${q+1}. Update it for this week.`:'';
   }else{
     const l=v>=w[4]?2:v>=w[3]?1:0;
     el.className='lv l'+l;
-    el.textContent=l===2?'On pace for Level 2 ✓':l===1?`On pace for Level 1 ✓ (${Math.ceil(w[4]-v)} more for Level 2)`:`${Math.ceil(w[3]-v)} short of the Level 1 goal`;
+    el.textContent=l===2?'On pace for Target 2 ✓':l===1?`On pace for Target 1 ✓ (${Math.ceil(w[4]-v)} more for Target 2)`:`${Math.ceil(w[3]-v)} short of the Target 1 goal`;
   }
 }
 document.addEventListener('change',e=>{if(ids.includes(e.target.id)){S.t[e.target.id]=e.target.checked;save();render()}});
